@@ -28,7 +28,7 @@ resource "tls_private_key" "key_pair" {
 }
 # Create the Key Pair
 resource "aws_key_pair" "key_pair" {
-  key_name   = "${data.aws_region.current_region.name}-terraform-key"
+  key_name   = "${data.aws_region.current_region.region}-terraform-key"
   public_key = tls_private_key.key_pair.public_key_openssh
 }
 # Save file
